@@ -1,0 +1,15 @@
+# Model files
+*.h5
+*.pkl
+*.pt
+
+# Dataset
+dataset/
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment
+venv/
+.env

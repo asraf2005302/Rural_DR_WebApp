@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rural Eye Screening</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelector("form").addEventListener("submit", function () {
+        document.getElementById("loader").style.display = "block";
+    });
+});
+</script>
+
+<body>
+<div class="container">
+    <h1>AI-Based Eye Screening System</h1>
+    <p class="subtitle">
+        Early Detection of Diabetic Retinopathy using Artificial Intelligence
+    </p>
+
+    <form action="/" method="post" enctype="multipart/form-data">
+        <label for="image" class="upload-label">
+            Upload Eye (Fundus) Image
+        </label>
+        <input type="file" name="file" id="image" required>
+        <button type="submit">Check Eye Health</button>
+    </form>
+
+    <div id="loader" class="loader" style="display:none;">
+        <div class="spinner"></div>
+        <p>Analyzing fundus image, please wait...</p>
+    </div>
+
+    {% if prediction %}
+    <div class="result">
+        <h2>Detected Stage: {{ prediction }}</h2>
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        Powered by Deep Learning & Explainable AI
+    </div>
+</div>
+</body>
+</html>

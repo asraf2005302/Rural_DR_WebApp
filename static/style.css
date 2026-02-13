@@ -1,0 +1,115 @@
+/* General Page Styling */
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* Medical gradient background */
+    background: linear-gradient(
+        135deg,
+        #e0f7fa,
+        #e3f2fd,
+        #f1f8e9
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(
+        circle at 20% 20%,
+        rgba(0, 150, 136, 0.08),
+        transparent 40%
+    ),
+    radial-gradient(
+        circle at 80% 80%,
+        rgba(33, 150, 243, 0.08),
+        transparent 40%
+    );
+    z-index: -1;
+}
+
+/* Project Title */
+h1 {
+    color: #0d47a1;
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.subtitle {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Upload Box */
+input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 2px dashed #90caf9;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    background-color: #f8fbff;
+}
+
+/* Button Styling */
+button {
+    background: #1976d2;
+    color: white;
+    border: none;
+    padding: 12px
+
+/* Loader for image analysis */
+.loader {
+    margin-top: 20px;
+    text-align: center;
+    color: #00695c;
+    font-weight: 600;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 6px solid #e0f2f1;
+    border-top: 6px solid #009688;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Grad-CAM image styling */
+.result img {
+    display: block;        /* centers the image */
+    margin: 10px auto;     /* vertical spacing + horizontal center */
+    max-width: 80%;        /* scales down if too wide */
+    height: auto;          /* maintains aspect ratio */
+    border: 2px solid #1976d2; /* optional: subtle border to match your button color */
+    border-radius: 8px;    /* slightly rounded corners */
+}
+.gradcam {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.gradcam img {
+    max-width: 100%;
+    border: 2px solid #1976d2;
+    border-radius: 8px;
+}
+
+
